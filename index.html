@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Эвакуатор Караганда и область | 24/7 | KAZSPEC</title>
+  <meta name="description" content="Эвакуатор 24/7 в Караганде и области. Срочная подача от 20 минут. ДТП, заблокированные авто, безопасная погрузка и перевозка." />
+  <meta name="theme-color" content="#070A12" />
+
+  <!-- Google Ads / GTAG -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17932721888"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    // Existing Google Ads ID
+    gtag('config', 'AW-17833317410');
+    // New Google Ads ID
+    gtag('config', 'AW-17932721888');
+
+    function gtag_report_conversion(url) {
+      var callback = function () {
+        if (typeof(url) != 'undefined') { window.location = url; }
+      };
+      gtag('event', 'conversion', {
+          'send_to': 'AW-17833317410/hj_-CNjTytcbEKKoy7dC',
+          'event_callback': callback
+      });
+      return false;
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+            display: ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            base: '#070A12',
+            panel: 'rgba(255,255,255,.06)',
+            stroke: 'rgba(255,255,255,.12)',
+            text: 'rgba(255,255,255,.92)',
+            muted: 'rgba(255,255,255,.70)',
+            muted2: 'rgba(255,255,255,.55)',
+            evac: '#FF5A3C',
+            evac2: '#FF8A65',
+          },
+          boxShadow: {
+            soft: '0 20px 60px rgba(0,0,0,.45)',
+            glowOrange: '0 18px 55px rgba(255,90,60,.22)',
+          },
+          borderRadius: {
+            xl2: '22px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root{
+      --evac:#FF5A3C;
+      --evac2:#FF8A65;
+      --base:#070A12;
+    }
+
+    /* Background: gradient orbs + subtle noise */
+    .bg-orbs::before,
+    .bg-orbs::after{
+      content:"";
+      position:absolute;
+      inset:-120px;
+      pointer-events:none;
+      z-index:0;
+      filter: blur(42px);
+      opacity:.55;
+      transform: translateZ(0);
+    }
+    .bg-orbs::before{
+      background:
+        radial-gradient(520px 520px at 20% 25%, rgba(255,90,60,.28), transparent 62%),
+        radial-gradient(580px 580px at 70% 70%, rgba(255,138,101,.22), transparent 65%),
+        radial-gradient(520px 520px at 85% 30%, rgba(255,90,60,.20), transparent 65%);
+    }
+    .bg-orbs::after{
+      opacity:.22;
+      background:
+        radial-gradient(420px 420px at 15% 75%, rgba(255,138,101,.18), transparent 60%),
+        radial-gradient(420px 420px at 85% 75%, rgba(255,90,60,.16), transparent 62%);
+    }
+    .noise{
+      position:absolute; inset:0; z-index:1; pointer-events:none; opacity:.10;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Glass */
+    .glass{
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Animated underline */
+    .link-underline{
+      background-image: linear-gradient(currentColor,currentColor);
+      background-size: 0% 2px;
+      background-repeat:no-repeat;
+      background-position: 0 100%;
+      transition: background-size .25s ease;
+    }
+    .link-underline:hover{ background-size: 100% 2px; }
+
+    /* Gradient text helpers */
+    .grad-evac{
+      background: linear-gradient(90deg, var(--evac), var(--evac2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Buttons with sheen */
+    .btn{
+      position: relative;
+      overflow: hidden;
+      transform: translateZ(0);
+    }
+    .btn::after{
+      content:"";
+      position:absolute;
+      inset:-120% -40%;
+      background: linear-gradient(110deg, transparent 45%, rgba(255,255,255,.25) 50%, transparent 55%);
+      transform: translateX(-60%) rotate(10deg);
+      transition: transform .7s ease;
+      pointer-events:none;
+    }
+    .btn:hover::after{ transform: translateX(60%) rotate(10deg); }
+
+    /* Reveal on scroll */
+    .reveal{
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.is-in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Image zoom on hover */
+    .img-zoom{
+      transition: transform .7s cubic-bezier(.2,.8,.2,1);
+      will-change: transform;
+    }
+    .card:hover .img-zoom{ transform: scale(1.08); }
+
+    /* Scroll progress */
+    #scrollbar{
+      position: fixed;
+      top:0; left:0;
+      height: 3px;
+      width: 0%;
+      z-index: 9999;
+      background: linear-gradient(90deg, var(--evac), var(--evac2));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    /* Lightbox */
+    .lightbox{
+      position: fixed; inset:0;
+      display:none;
+      z-index: 9998;
+      background: rgba(0,0,0,.75);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .lightbox.open{ display:flex; }
+    .lightbox img{
+      max-width: min(92vw, 1100px);
+      max-height: 82vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 30px 90px rgba(0,0,0,.65);
+    }
+    .lightbox .x{
+      position:absolute;
+      top: 16px; right: 16px;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      display:flex; align-items:center; justify-content:center;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: rgba(255,255,255,.92);
+      transition: transform .2s ease, background .2s ease;
+    }
+    .lightbox .x:hover{ transform: scale(1.04); background: rgba(255,255,255,.12); }
+  </style>
+</head>
+
+<body class="bg-base text-text font-sans antialiased">
+  <div id="scrollbar"></div>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox items-center justify-center p-6">
+    <button class="x" type="button" aria-label="Закрыть">
+      <i data-lucide="x"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="Просмотр изображения">
+  </div>
+
+  <!-- Header -->
+  <header id="siteHeader" class="fixed top-0 left-0 right-0 z-50 transition-all">
+    <div class="glass">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex items-center justify-between py-3">
+          <!-- Brand -->
+          <a href="#top" class="group flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl2 grid place-items-center border border-stroke bg-white/5">
+              <i data-lucide="truck" class="text-white/85"></i>
+            </div>
+            <div class="leading-tight">
+              <div class="font-display text-lg md:text-xl font-extrabold tracking-wide">
+                KAZ<span class="text-white/70 group-hover:text-white transition">SPEC</span>
+              </div>
+              <div class="text-[10px] tracking-[.26em] text-muted2 uppercase -mt-1">эвакуатор</div>
+            </div>
+          </a>
+
+          <!-- Nav -->
+          <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-white/80">
+            <a href="#evac-section" class="link-underline hover:text-white flex items-center gap-2">
+              <span class="inline-flex h-2 w-2 rounded-full bg-evac shadow-[0_0_16px_rgba(255,90,60,.55)]"></span>
+              Услуги
+            </a>
+            <a href="#contacts" class="link-underline hover:text-white">Контакты</a>
+          </nav>
+
+          <!-- Phone -->
+          <a href="tel:+77780992900"
+             onclick="return gtag_report_conversion(this.href);"
+             class="rounded-xl2 px-4 py-2 border border-stroke bg-white/5 hover:bg-white/10 transition text-white font-display font-extrabold tracking-wide">
+            +7 (778) 099 29 00
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="relative min-h-[92vh] pt-24">
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-orbs">
+        <div class="noise"></div>
+      </div>
+
+      <!-- hero image -->
+      <div class="absolute inset-0 z-0">
+        <img src="images/hero-bg.jpg" alt="Эвакуатор Караганда" class="h-full w-full object-cover opacity-[.42]" />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/75 via-black/55 to-base"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-6xl px-4 pb-16 pt-10 md:pt-16">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 rounded-full border border-stroke bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
+            <span class="h-2 w-2 rounded-full bg-evac"></span>
+            24/7 • Подача по Караганде от 20 минут • Работаем быстро и аккуратно
+          </div>
+
+          <h1 class="mt-6 font-display text-4xl md:text-6xl lg:text-7xl font-extrabold leading-[1.02] tracking-tight text-white">
+            <span class="grad-evac">Эвакуатор</span> 24/7<br class="hidden md:block">
+            Караганда и область
+          </h1>
+
+          <p class="mt-5 max-w-2xl text-white/80 text-base md:text-lg leading-relaxed">
+            ДТП • Заблокированные авто • Безопасная погрузка и аккуратная перевозка.
+            <span class="text-white font-semibold">Подача от 20 минут.</span>
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="tel:+77780992900"
+               onclick="return gtag_report_conversion(this.href);"
+               class="btn inline-flex items-center justify-center gap-3 rounded-xl2 px-7 py-4 font-extrabold font-display text-base
+                      border border-stroke bg-gradient-to-r from-evac/95 to-evac2/95 hover:brightness-110 transition shadow-glowOrange">
+              <i data-lucide="phone-call"></i>
+              Вызвать эвакуатор
+            </a>
+
+            <a href="https://wa.me/77780992900"
+               onclick="return gtag_report_conversion(this.href);"
+               class="btn inline-flex items-center justify-center gap-3 rounded-xl2 px-7 py-4 font-extrabold font-display text-base
+                      border border-stroke bg-white/5 hover:bg-white/10 transition text-white">
+              <i data-lucide="message-circle"></i>
+              Написать в WhatsApp
+            </a>
+          </div>
+
+          <!-- Features strip -->
+          <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="glass rounded-xl2 p-4 border border-stroke">
+              <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl2 grid place-items-center bg-white/5 border border-stroke">
+                  <i data-lucide="clock-3" class="text-white/85"></i>
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-white">24/7</div>
+                  <div class="text-xs text-muted">На связи постоянно</div>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl2 p-4 border border-stroke">
+              <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl2 grid place-items-center bg-white/5 border border-stroke">
+                  <i data-lucide="zap" class="text-white/85"></i>
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-white">Быстро</div>
+                  <div class="text-xs text-muted">Подача от 20 минут</div>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl2 p-4 border border-stroke">
+              <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl2 grid place-items-center bg-white/5 border border-stroke">
+                  <i data-lucide="shield-check" class="text-white/85"></i>
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-white">Безопасно</div>
+                  <div class="text-xs text-muted">Аккуратная погрузка</div>
+                </div>
+              </div>
+            </div>
+            <div class="glass rounded-xl2 p-4 border border-stroke">
+              <div class="flex items-center gap-3">
+                <div class="h-10 w-10 rounded-xl2 grid place-items-center bg-white/5 border border-stroke">
+                  <i data-lucide="map-pin" class="text-white/85"></i>
+                </div>
+                <div>
+                  <div class="font-display font-extrabold text-white">Караганда</div>
+                  <div class="text-xs text-muted">Город и область</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-14 h-px w-full bg-gradient-to-r from-transparent via-white/12 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- Evac -->
+    <section id="evac-section" class="relative py-16 md:py-20">
+      <div class="absolute inset-0 pointer-events-none">
+        <div class="mx-auto max-w-6xl px-4">
+          <div class="h-px w-full bg-gradient-to-r from-transparent via-evac/25 to-transparent"></div>
+        </div>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="reveal">
+          <div class="inline-flex items-center gap-2 rounded-full border border-stroke bg-white/5 px-4 py-2 text-xs font-semibold text-white/80">
+            <span class="h-2 w-2 rounded-full bg-evac"></span> Срочно • ДТП • Заблокированные авто
+          </div>
+          <h2 class="mt-4 font-display text-3xl md:text-4xl font-extrabold text-white">
+            Наши <span class="grad-evac">эвакуаторы</span>
+          </h2>
+          <p class="mt-3 text-muted max-w-2xl">
+            Подача ближайшей машины по Караганде и области, безопасная погрузка и аккуратная перевозка.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Evac 1 -->
+          <article class="card reveal glass rounded-xl2 overflow-hidden shadow-soft">
+            <button class="w-full text-left" type="button" data-lightbox="images/evac-1.jpg">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/evac-1.jpg" alt="Сдвижная платформа" class="img-zoom h-full w-full object-cover" loading="lazy">
+                <div class="absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-extrabold text-white
+                            bg-evac/25 border border-evac/40 backdrop-blur">
+                  СРОЧНО
+                </div>
+              </div>
+            </button>
+
+            <div class="p-5">
+              <h3 class="font-display font-extrabold text-lg text-white">Сдвижная платформа</h3>
+
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="weight" class="h-4 w-4 text-evac"></i> Груз</span>
+                  <span class="font-bold text-white">до 3.5 т</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="car" class="h-4 w-4 text-evac"></i> Тип</span>
+                  <span class="font-bold text-white">Легк., Джипы</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="cog" class="h-4 w-4 text-evac"></i> Особ.</span>
+                  <span class="font-bold text-white">Безопасно</span>
+                </div>
+              </div>
+
+              <a href="tel:+77780992900"
+                 onclick="return gtag_report_conversion(this.href);"
+                 class="mt-5 btn inline-flex w-full items-center justify-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        bg-gradient-to-r from-evac/95 to-evac2/95 hover:brightness-110 transition border border-stroke text-white">
+                <i data-lucide="phone-call" class="h-5 w-5"></i> Вызвать
+              </a>
+            </div>
+          </article>
+
+          <!-- Evac 2 -->
+          <article class="card reveal glass rounded-xl2 overflow-hidden shadow-soft" style="transition-delay:.05s">
+            <button class="w-full text-left" type="button" data-lightbox="images/evac-2.jpg">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/evac-2.jpg" alt="Частичная погрузка" class="img-zoom h-full w-full object-cover" loading="lazy">
+              </div>
+            </button>
+
+            <div class="p-5">
+              <h3 class="font-display font-extrabold text-lg text-white">Частичная погрузка</h3>
+
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="weight" class="h-4 w-4 text-evac"></i> Груз</span>
+                  <span class="font-bold text-white">до 5 т</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="truck" class="h-4 w-4 text-evac"></i> Тип</span>
+                  <span class="font-bold text-white">Газели, микро</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="move-up" class="h-4 w-4 text-evac"></i> Особ.</span>
+                  <span class="font-bold text-white">Клиренс</span>
+                </div>
+              </div>
+
+              <a href="tel:+77780992900"
+                 onclick="return gtag_report_conversion(this.href);"
+                 class="mt-5 btn inline-flex w-full items-center justify-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        bg-gradient-to-r from-evac/95 to-evac2/95 hover:brightness-110 transition border border-stroke text-white">
+                <i data-lucide="phone-call" class="h-5 w-5"></i> Вызвать
+              </a>
+            </div>
+          </article>
+
+          <!-- Evac 3 -->
+          <article class="card reveal glass rounded-xl2 overflow-hidden shadow-soft" style="transition-delay:.1s">
+            <button class="w-full text-left" type="button" data-lightbox="images/evac-3.jpg">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/evac-3.jpg" alt="Сложная эвакуация" class="img-zoom h-full w-full object-cover" loading="lazy">
+                <div class="absolute top-3 right-3 rounded-full px-3 py-1 text-xs font-extrabold text-white
+                            bg-red-500/25 border border-red-400/35 backdrop-blur">
+                  ДТП
+                </div>
+              </div>
+            </button>
+
+            <div class="p-5">
+              <h3 class="font-display font-extrabold text-lg text-white">Сложная эвакуация</h3>
+
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="wrench" class="h-4 w-4 text-evac"></i> Оборуд.</span>
+                  <span class="font-bold text-white">Лебёдка</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="alert-triangle" class="h-4 w-4 text-evac"></i> Ситуац.</span>
+                  <span class="font-bold text-white">Кювет/без колёс</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="lock" class="h-4 w-4 text-evac"></i> Блок.</span>
+                  <span class="font-bold text-white">Руль/АКПП</span>
+                </div>
+              </div>
+
+              <a href="tel:+77780992900"
+                 onclick="return gtag_report_conversion(this.href);"
+                 class="mt-5 btn inline-flex w-full items-center justify-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        bg-gradient-to-r from-evac/95 to-evac2/95 hover:brightness-110 transition border border-stroke text-white">
+                <i data-lucide="phone-call" class="h-5 w-5"></i> Вызвать
+              </a>
+            </div>
+          </article>
+
+          <!-- Evac 4 -->
+          <article class="card reveal glass rounded-xl2 overflow-hidden shadow-soft" style="transition-delay:.15s">
+            <button class="w-full text-left" type="button" data-lightbox="images/evac-4.jpg">
+              <div class="relative h-56 overflow-hidden">
+                <img src="images/evac-4.jpg" alt="Кран-манипулятор для авто" class="img-zoom h-full w-full object-cover" loading="lazy">
+              </div>
+            </button>
+
+            <div class="p-5">
+              <h3 class="font-display font-extrabold text-lg text-white">Погрузка сверху</h3>
+
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="arrow-up-right" class="h-4 w-4 text-evac"></i> Подъём</span>
+                  <span class="font-bold text-white">до 3 т</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-2">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="car-front" class="h-4 w-4 text-evac"></i> Для</span>
+                  <span class="font-bold text-white">Заблок. авто</span>
+                </div>
+                <div class="flex items-center justify-between gap-3">
+                  <span class="text-muted flex items-center gap-2"><i data-lucide="move-up-right" class="h-4 w-4 text-evac"></i> Особ.</span>
+                  <span class="font-bold text-white">Аккуратно</span>
+                </div>
+              </div>
+
+              <a href="tel:+77780992900"
+                 onclick="return gtag_report_conversion(this.href);"
+                 class="mt-5 btn inline-flex w-full items-center justify-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        bg-gradient-to-r from-evac/95 to-evac2/95 hover:brightness-110 transition border border-stroke text-white">
+                <i data-lucide="phone-call" class="h-5 w-5"></i> Вызвать
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="reveal mt-8">
+          <a href="tel:+77780992900"
+             onclick="return gtag_report_conversion(this.href);"
+             class="btn inline-flex w-full md:w-auto items-center justify-center gap-2 rounded-xl2 px-7 py-4 font-display font-extrabold
+                    border border-stroke bg-white/5 hover:bg-white/10 text-white transition">
+            <i data-lucide="navigation" class="text-evac"></i>
+            Вызвать ближайший эвакуатор
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacts" class="relative pb-24 md:pb-10 pt-12">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="glass rounded-xl2 border border-stroke p-6 md:p-8">
+          <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+            <div>
+              <div class="font-display text-2xl font-extrabold text-white">
+                KAZ<span class="text-white/70">SPEC</span>
+              </div>
+              <div class="mt-1 text-sm text-muted">
+                Эвакуатор 24/7 • Караганда и область. 2026.
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://wa.me/77780992900"
+                 onclick="return gtag_report_conversion(this.href);"
+                 class="btn inline-flex items-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        border border-stroke bg-white/5 hover:bg-white/10 text-white transition">
+                <i data-lucide="message-circle" class="text-white/85"></i>
+                WhatsApp
+              </a>
+
+              <a href="tel:+77780992900"
+                 onclick="return gtag_report_conversion(this.href);"
+                 class="btn inline-flex items-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        border border-stroke bg-white/5 hover:bg-white/10 text-white transition">
+                <i data-lucide="phone-call" class="text-white/85"></i>
+                Позвонить
+              </a>
+
+              <a href="#top"
+                 class="btn inline-flex items-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                        border border-stroke bg-white/5 hover:bg-white/10 text-white transition">
+                <i data-lucide="arrow-up"></i>
+                Наверх
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-6 text-[10px] text-white/50">
+            Разработка сайта:
+            <a href="https://t.me/Anukenn" target="_blank" class="text-white/80 hover:text-white underline underline-offset-4">
+              @Anukenn
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile sticky CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 md:hidden">
+      <div class="glass border-t border-stroke px-3 py-3">
+        <div class="flex gap-2">
+          <a href="tel:+77780992900"
+             onclick="return gtag_report_conversion(this.href);"
+             class="btn flex-1 inline-flex items-center justify-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                    bg-gradient-to-r from-evac/95 to-evac2/95 border border-stroke text-white active:scale-[.98] transition">
+            <i data-lucide="phone-call" class="h-5 w-5"></i>
+            ВЫЗВАТЬ
+          </a>
+          <a href="https://wa.me/77780992900"
+             onclick="return gtag_report_conversion(this.href);"
+             class="btn flex-1 inline-flex items-center justify-center gap-2 rounded-xl2 px-4 py-3 font-display font-extrabold
+                    border border-stroke bg-white/5 hover:bg-white/10 text-white active:scale-[.98] transition">
+            <i data-lucide="message-circle" class="h-5 w-5"></i>
+            WHATSAPP
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Scroll progress
+    const bar = document.getElementById('scrollbar');
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - doc.clientHeight;
+      const p = max > 0 ? (doc.scrollTop / max) * 100 : 0;
+      bar.style.width = p.toFixed(2) + '%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Header blur on scroll
+    const header = document.getElementById('siteHeader');
+    const setHeader = () => {
+      const y = window.scrollY || 0;
+      header.style.backdropFilter = y > 12 ? 'blur(18px)' : 'blur(14px)';
+    };
+    window.addEventListener('scroll', setHeader, { passive: true });
+    setHeader();
+
+    // Reveal elements on view
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) e.target.classList.add('is-in');
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+
+    // Lightbox (open images by click)
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    const closeBtn = lb.querySelector('.x');
+
+    function openLightbox(src){
+      lbImg.src = src;
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+    function closeLightbox(){
+      lb.classList.remove('open');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-lightbox]').forEach(btn => {
+      btn.addEventListener('click', () => openLightbox(btn.getAttribute('data-lightbox')));
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    // Smooth scroll for in-page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const id = a.getAttribute('href');
+        if (!id || id === '#') return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
